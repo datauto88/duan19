@@ -1,0 +1,265 @@
+ {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  height: 100%;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #222;
+  background: #f5f5f5;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ff5722; /* màu giống Shopee */
+  color: #fff;
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.navbar .logo {
+  font-weight: 700;
+  font-size: 20px;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: background 0.18s;
+}
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.nav-links a.active {
+  background: rgba(0, 0, 0, 0.12);
+  font-weight: 600;
+}
+
+/* Category scroll (ẩn mặc định) */
+.category-scroll {
+  display: none; /* show bằng js: .category-scroll.show { display:flex } */
+  gap: 12px;
+  padding: 12px;
+  background: #fff;
+  overflow-x: auto;
+  align-items: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #eee;
+}
+.category-scroll.show {
+  display: flex;
+}
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+  gap: 6px;
+  text-align: center;
+  color: #333;
+  font-size: 13px;
+}
+.category-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Banner slider */
+.banner-slider {
+  max-width: 1000px;
+  margin: 18px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.banner-slide {
+  display: none;
+  width: 100%;
+  transition: opacity 0.4s ease;
+}
+.banner-slide.active {
+  display: block;
+}
+.banner-slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Search bar */
+.search-bar {
+  max-width: 1000px;
+  margin: 12px auto;
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+  align-items: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+.search-bar input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+.search-bar button {
+  background: #ff5722;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.search-bar button:hover {
+  opacity: 0.95;
+}
+
+/* Categories (5 boxes) */
+.categories {
+  max-width: 1000px;
+  margin: 14px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  padding: 8px;
+}
+.category-box {
+  background: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+}
+.category-box img {
+  width: 100%;
+  max-width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin: 0 auto 8px;
+  border-radius: 8px;
+}
+.category-box h3 {
+  font-size: 15px;
+  color: #333;
+}
+
+/* Contact */
+.contact {
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 14px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+}
+.contact h2 {
+  margin-bottom: 8px;
+}
+
+/* Footer */
+footer {
+  margin-top: 20px;
+  padding: 14px;
+  background: #02072c;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+}
+.footer-table {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Responsive adjustments */
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  } /* có thể thay bằng menu mobile */
+  .navbar {
+    padding: 10px;
+  }
+  .banner-slider,
+  .search-bar,
+  .categories,
+  .contact {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+  .category-item img,
+  .category-box img {
+    width: 72px;
+    height: 72px;
+  }
+}
+.modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: #fff;
+  padding: 24px 32px;
+  border-radius: 8px;
+  min-width: 320px;
+  position: relative;
+}
+.close {
+  position: absolute;
+  right: 16px;
+  top: 8px;
+  font-size: 28px;
+  cursor: pointer;
+}
+#login-form label {
+  display: block;
+  margin-top: 12px;
+}
+#login-form input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+}
+#login-form button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px;
+  background: #ee4d2d;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+}
+a {
+  text-decoration: none;
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mã Giảm Giá Shopee Style</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+    <style>
+      body {
+        background: #ff520249;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 40px 0;
+      }
+      li {
+        list-style-type: none;
+        margin-left: 20px;
+        width: 100px;
+        height: 30px;
+        background-color: #fc4604dc;
+        align-items: center;
+        display: flex;
+        border-radius: 12px;
+      }
+      a {
+        text-decoration: none;
+        color: #00f2ffcb;
+      }
+      .coupon-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: center;
+      }
+      .coupon-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+        border-left: 6px solid #ee4d2d;
+        width: 320px;
+        padding: 24px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+      }
+      .coupon-title {
+        color: #ee4d2d;
+        font-size: 1.3em;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .coupon-desc {
+        color: #333;
+        font-size: 1em;
+        margin-bottom: 16px;
+      }
+      .coupon-code {
+        background: #fff0e9;
+        color: #ee4d2d;
+        border: 1px dashed #ee4d2d;
+        border-radius: 6px;
+        padding: 6px 18px;
+        font-size: 1.1em;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+        user-select: all;
+      }
+      .coupon-btn {
+        background: #ee4d2d;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 20px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .coupon-btn:hover {
+        background: #d84315;
+      }
+    </style>
+  </head>
+  <body>
+    <li>
+      <a href="index.html" class="active"
+        ><i class="fa-solid fa-house fa-bounce"></i>Trang chủ</a
+      >
+    </li>
+    <h2 style="text-align: center; color: #ee4d2d; margin-bottom: 32px">
+      Mã Giảm Giá Hot Nhất
+    </h2>
+    <div class="coupon-list">
+      <div class="coupon-card">
+        <div class="coupon-title">Giảm 50K</div>
+        <div class="coupon-desc">Đơn hàng từ 500K</div>
+        <div class="coupon-code">SHOPEE50K</div>
+        <button class="coupon-btn" onclick="copyCode('SHOPEE50K')">
+          Sao chép mã
+        </button>
+      </div>
+      <div class="coupon-card">
+        <div class="coupon-title">Giảm 10%</div>
+        <div class="coupon-desc">Tối đa 100K, đơn từ 300K</div>
+        <div class="coupon-code">SALE10PCT</div>
+        <button class="coupon-btn" onclick="copyCode('SALE10PCT')">
+          Sao chép mã
+        </button>
+      </div>
+      <div class="coupon-card">
+        <div class="coupon-title">Freeship 30K</div>
+        <div class="coupon-desc">Đơn từ 150K</div>
+        <div class="coupon-code">FREESHIP30</div>
+        <button class="coupon-btn" onclick="copyCode('FREESHIP30')">
+          Sao chép mã
+        </button>
+      </div>
+      <div class="coupon-card">
+        <div class="coupon-title">Giảm 20K</div>
+        <div class="coupon-desc">Đơn từ 200K</div>
+        <div class="coupon-code">GIAM20K</div>
+        <button class="coupon-btn" onclick="copyCode('GIAM20K')">
+          Sao chép mã
+        </button>
+      </div>
+      <div class="coupon-card">
+        <div class="coupon-title">Giảm 100K</div>
+        <div class="coupon-desc">Đơn từ 1 triệu</div>
+        <div class="coupon-code">BIGSALE100</div>
+        <button class="coupon-btn" onclick="copyCode('BIGSALE100')">
+          Sao chép mã
+        </button>
+      </div>
+      <div class="coupon-card">
+        <div class="coupon-title">Giảm 15%</div>
+        <div class="coupon-desc">Đơn từ 150k</div>
+        <div class="coupon-code">BIGSALE15</div>
+        <button class="coupon-btn" onclick="copyCode('BIGSALE15')">
+          Sao chép mã
+        </button>
+      </div>
+    </div>
+    <script>
+      function copyCode(code) {
+        navigator.clipboard.writeText(code);
+        alert("Đã sao chép mã: " + code);
+      }
+    </script>
+  </body>
+</html>
